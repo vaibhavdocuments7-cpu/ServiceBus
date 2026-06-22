@@ -1,0 +1,36 @@
+## .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.dll
+*.exe
+*.pdb
+
+## IDE
+.vs/
+.vscode/
+*.swp
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## NuGet
+*.nupkg
+**/packages/*
+
+## Sensitive files - NEVER commit connection strings
+appsettings.Development.json
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Node (if applicable)
+node_modules/
+yarn.lock

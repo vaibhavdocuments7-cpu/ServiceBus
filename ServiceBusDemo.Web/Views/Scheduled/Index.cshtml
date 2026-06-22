@@ -1,0 +1,88 @@
+@model ServiceBusDemo.Web.Models.ScheduledMessageModel
+@{
+    ViewData["Title"] = "Scheduled Message (Delayed Delivery)";
+}
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        ✅ @ViewBag.Success
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        ❌ @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mb-3 border-success">
+            <div class="card-body">
+                <h6 class="text-success"><i class="bi bi-info-circle"></i> Scenario: Scheduled / Delayed Delivery</h6>
+                <small class="text-muted">
+                    Message is sent <strong>NOW</strong> but delivered at a <strong>FUTURE time</strong>.
+                    Service Bus stores it invisibly until the scheduled time arrives.
+                    <br/><strong>Use when:</strong> Salary notifications at 9AM, refund after cooling period, scheduled reminders.
+                    <br/><strong>Without this:</strong> You'd need a separate scheduler (Hangfire, CRON) + database.
+                </small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Schedule Message for Future Delivery</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="SendScheduled" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Select Topic</label>
+                            <select asp-for="TopicName" class="form-select" required>
+                                <option value="">-- Select Topic --</option>
+                                <option value="account">📊 Account</option>
+                                <option value="hr">👥 HR</option>
+                                <option value="transaction">💳 Transaction</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold"><i class="bi bi-clock"></i> Deliver At</label>
+                            <input type="datetime-local" asp-for="ScheduledTime" class="form-control" required />
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" asp-for="Name" class="form-control" placeholder="John Doe" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" asp-for="Email" class="form-control" placeholder="john@example.com" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Department</label>
+                            <input type="text" asp-for="Department" class="form-control" placeholder="Finance" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Amount</label>
+                            <input type="number" asp-for="Amount" class="form-control" placeholder="5000" step="0.01" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="e.g., Monthly salary notification" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2">
+                        <i class="bi bi-clock-history"></i> Schedule Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

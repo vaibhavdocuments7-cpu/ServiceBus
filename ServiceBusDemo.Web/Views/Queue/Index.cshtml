@@ -1,0 +1,99 @@
+@model ServiceBusDemo.Web.Models.QueueMessageModel
+@{
+    ViewData["Title"] = "Queue Send (Point-to-Point)";
+}
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        ✅ @ViewBag.Success
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        ❌ @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Concept Card -->
+        <div class="card mb-3 border-warning">
+            <div class="card-body">
+                <h6 class="text-warning"><i class="bi bi-info-circle"></i> Scenario: Queue (Point-to-Point)</h6>
+                <small class="text-muted">
+                    Message is sent to a <strong>Queue</strong> → only <strong>ONE consumer</strong> processes it.
+                    If 3 consumers listen, each message goes to only one of them (competing consumers / load balancing).
+                    <br/><strong>Use when:</strong> Order processing, task assignment, email sending (prevent duplicates).
+                </small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-inbox"></i> Send Order to Queue</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="SendToQueue" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select Queue</label>
+                        <select asp-for="QueueName" class="form-select" required>
+                            <option value="">-- Select Queue --</option>
+                            <option value="order">📦 Order Queue</option>
+                            <option value="notification">🔔 Notification Queue</option>
+                        </select>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" asp-for="CustomerName" class="form-control" placeholder="Jane Smith" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Customer Email</label>
+                            <input type="email" asp-for="CustomerEmail" class="form-control" placeholder="jane@example.com" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" asp-for="ProductName" class="form-control" placeholder="Laptop Pro" required />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" asp-for="Quantity" class="form-control" min="1" required />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Total Amount</label>
+                            <input type="number" asp-for="TotalAmount" class="form-control" placeholder="1299.99" step="0.01" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 py-2 text-dark">
+                        <i class="bi bi-inbox"></i> Send to Queue
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Difference Explanation -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6><i class="bi bi-arrows-angle-expand"></i> Queue vs Topic - When to Use</h6>
+                <table class="table table-sm table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr><th></th><th>Queue</th><th>Topic</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Delivery</strong></td><td>ONE consumer</td><td>ALL subscribers</td></tr>
+                        <tr><td><strong>Pattern</strong></td><td>Competing consumers</td><td>Pub/Sub</td></tr>
+                        <tr><td><strong>Use case</strong></td><td>Orders, tasks, emails</td><td>Events, notifications</td></tr>
+                        <tr><td><strong>Duplicate risk</strong></td><td>No (one gets it)</td><td>Yes (all get copies)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

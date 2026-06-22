@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Service Bus Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        body { background: #f5f7fa; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card { border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .nav-link.active { font-weight: bold; background: rgba(255,255,255,0.2) !important; border-radius: 6px; }
+        .scenario-badge { font-size: 0.7rem; padding: 2px 6px; }
+    </style>
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/Job"><i class="bi bi-envelope-fill"></i> Service Bus Demo</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Job" ? "active" : "")"
+                           href="/Job">
+                            <i class="bi bi-send"></i> Topic Send
+                            <span class="badge bg-info scenario-badge">Pub/Sub</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Queue" ? "active" : "")"
+                           href="/Queue">
+                            <i class="bi bi-inbox"></i> Queue Send
+                            <span class="badge bg-warning text-dark scenario-badge">Point-to-Point</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Scheduled" ? "active" : "")"
+                           href="/Scheduled">
+                            <i class="bi bi-clock-history"></i> Scheduled
+                            <span class="badge bg-success scenario-badge">Delayed</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Batch" ? "active" : "")"
+                           href="/Batch">
+                            <i class="bi bi-collection"></i> Batch Send
+                            <span class="badge bg-primary scenario-badge">Bulk</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "DeadLetter" ? "active" : "")"
+                           href="/DeadLetter">
+                            <i class="bi bi-exclamation-triangle"></i> Dead Letters
+                            <span class="badge bg-danger scenario-badge">DLQ</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="text-white me-3"><i class="bi bi-person-circle"></i> @User.Identity?.Name</span>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+    }
+
+    <div class="container-fluid px-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

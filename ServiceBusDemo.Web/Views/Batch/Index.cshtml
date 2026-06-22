@@ -1,0 +1,81 @@
+@model ServiceBusDemo.Web.Models.BatchMessageModel
+@{
+    ViewData["Title"] = "Batch Send (Bulk Messages)";
+}
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        ✅ @ViewBag.Success
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        ❌ @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mb-3 border-primary">
+            <div class="card-body">
+                <h6 class="text-primary"><i class="bi bi-info-circle"></i> Scenario: Batch Send (Bulk)</h6>
+                <small class="text-muted">
+                    Send <strong>multiple messages in ONE network call</strong> for efficiency.
+                    <br/><strong>Without batch:</strong> 100 messages = 100 network round-trips (slow)
+                    <br/><strong>With batch:</strong> 100 messages = 1 network round-trip (fast)
+                    <br/><strong>Batch is ATOMIC:</strong> All succeed or all fail. Max size: 256KB (Standard).
+                </small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-collection"></i> Send Batch of Messages</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="SendBatch" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Select Topic</label>
+                            <select asp-for="TopicName" class="form-select" required>
+                                <option value="">-- Select Topic --</option>
+                                <option value="account">📊 Account</option>
+                                <option value="hr">👥 HR</option>
+                                <option value="transaction">💳 Transaction</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Number of Messages</label>
+                            <input type="number" asp-for="MessageCount" class="form-control" min="1" max="50" required />
+                            <small class="text-muted">Max 50 per batch</small>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Name Prefix</label>
+                            <input type="text" asp-for="NamePrefix" class="form-control" placeholder="Employee" required />
+                            <small class="text-muted">Generates: Employee-1, Employee-2...</small>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Department</label>
+                            <input type="text" asp-for="Department" class="form-control" placeholder="Finance" required />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Base Amount</label>
+                            <input type="number" asp-for="BaseAmount" class="form-control" placeholder="1000" step="0.01" required />
+                            <small class="text-muted">Each gets a random variation</small>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-collection"></i> Send Batch
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+@model ServiceBusDemo.Web.Models.JobMessage
+@{
+    ViewData["Title"] = "Topic Send (Pub/Sub)";
+}
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        ✅ @ViewBag.Success
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        ❌ @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Concept Card -->
+        <div class="card mb-3 border-info">
+            <div class="card-body">
+                <h6 class="text-info"><i class="bi bi-info-circle"></i> Scenario: Topic (Pub/Sub)</h6>
+                <small class="text-muted">
+                    Message is sent to a <strong>Topic</strong> → all <strong>Subscriptions</strong> get a copy.
+                    Use when multiple services need the same message (e.g., audit + email + analytics).
+                </small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-send"></i> Push Job to Service Bus Topic</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="SendJob" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select Topic</label>
+                        <select asp-for="TopicName" class="form-select" required>
+                            <option value="">-- Select Topic --</option>
+                            <option value="account">📊 Account</option>
+                            <option value="hr">👥 HR</option>
+                            <option value="transaction">💳 Transaction</option>
+                        </select>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" asp-for="Name" class="form-control" placeholder="John Doe" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" asp-for="Email" class="form-control" placeholder="john@example.com" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Department</label>
+                            <input type="text" asp-for="Department" class="form-control" placeholder="Finance" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Amount</label>
+                            <input type="number" asp-for="Amount" class="form-control" placeholder="1000.00" step="0.01" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Job description..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-send"></i> Push to Topic
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
